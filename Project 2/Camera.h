@@ -1,15 +1,13 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include <string>
-
 /*
- * Camera
- * ---
- * Represents a simulated Pi Camera module for terminal testing.
- * In this simplified model we track:
- *  - whether video streaming is currently active
- *  - how many simulated frames have been captured
+- Camera
+- ------
+- Represents a simulated Pi Camera module for terminal testing.
+- In this simplified model we track:
+-  - whether video streaming is currently active
+-  - how many simulated frames have been captured
  */
 class Camera {
 private:
@@ -27,12 +25,12 @@ public:
     void stopStreaming();
 
     // Capture a frame at coordinates (x, y)
-    void captureFrame(int x, int y);
+    void captureFrame(double x, double y);
 
-    // Checks if the camera is currently streaming
+    // Check if the camera is currently streaming
     bool isStreaming() const;
 
-    // Gets the total frames captured so far
+    // Get the total frames captured so far
     int getFrameCount() const;
 };
 

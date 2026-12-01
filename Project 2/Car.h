@@ -5,54 +5,71 @@
 #include "Camera.h"
 
 /*
- * Car
- * ---
- * Represents a simulated four-wheel mecanum car combining drive motors
- * and a camera module for terminal-based movement and inspection testing.
- * In this simplified model we track:
- *  - individual mecanum wheel motor states (front-left, front-right, rear-left, rear-right)
- *  - simulated position (x, y) and heading angle
- *  - attached camera module state
+- Car
+- ---
+- Represents a simulated four-wheel mecanum car combining drive motors
+- and a camera module for terminal-based movement and inspection testing.
+- In this simplified model we track:
+-  - individual mecanum wheel motor states (front-left, front-right, rear-left, rear-right)
+-  - simulated position (x, y) and heading angle
+-  - attached camera module state
  */
 class Car {
 private:
-    Motor frontLeft;  // Front-left mecanum wheel motor
-    Motor frontRight; // Front-right mecanum wheel motor
-    Motor rearLeft;   // Rear-left mecanum wheel motor
-    Motor rearRight;  // Rear-right mecanum wheel motor
-    Camera camera;    // camera module
-    double posX;      // X position
-    double posY;      // Y position
-    double heading;   // Heading angle in degrees
+    Motor frontLeft;     // Front-left mecanum wheel motor
+    Motor frontRight;    // Front-right mecanum wheel motor
+    Motor rearLeft;      // Rear-left mecanum wheel motor
+    Motor rearRight;     // Rear-right mecanum wheel motor
+    Camera camera;       // Camera module
+    double posX;         // X position
+    double posY;         // Y position
+    double heading;      // Heading angle in degrees
+    bool movingBackward; // True if the car is moving backward
 
 public:
     // Default constructor
     Car();
 
-    // Move forward or backward at the given speed
+    // Move forward
     void moveForward(int speed);
+
+    // Move backward
     void moveBackward(int speed);
 
-    // Strafe left or right
+    // Turn left smoothly while moving forward or backward
+    void turnLeft(int speed);
+
+    // Turn right smoothly while moving forward or backward
+    void turnRight(int speed);
+
+    // Strafe left
     void strafeLeft(int speed);
+
+    // Strafe right
     void strafeRight(int speed);
 
-    // Rotate in place clockwise or counter-clockwise
+    // Rotate in place clockwise
     void rotateClockwise(int speed);
+
+    // Rotate in place counter-clockwise
     void rotateCounterClockwise(int speed);
 
     // Stop all four wheel motors
     void stop();
 
-    // Start / stop camera
+    // Start the camera
     void startCamera();
+
+    // Stop the camera
     void stopCamera();
 
-    // Capture's a frame at the car's current position
+    // Capture a frame at the car's current position
     void captureCameraFrame();
 
-    // Get x / y coordinate
+    // Get x coordinate
     double getX() const;
+
+    // Get y coordinate
     double getY() const;
 
     // Get heading

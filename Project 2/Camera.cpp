@@ -20,17 +20,18 @@ void Camera::stopStreaming() {
 }
 
 // Capture a frame at coordinates (x, y)
-void Camera::captureFrame(int x, int y) {
+void Camera::captureFrame(double x, double y) {
+    frameCount++;
     std::cout << "[Camera] Capturing frame " << frameCount
               << " at (" << x << ", " << y << ")\n";
 }
 
-// Checks if the camera is currently streaming
+// Check if the camera is currently streaming
 bool Camera::isStreaming() const {
     return streaming;
 }
 
-// Gets the total frames captured so far
+// Get the total frames captured so far
 int Camera::getFrameCount() const {
     return frameCount;
 }

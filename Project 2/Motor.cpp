@@ -11,7 +11,7 @@ Motor::Motor(const std::string& motorName) {
     enabled = false;
 }
 
-// Set the motor speed
+// Sets motor speed clamped to [-100, 100]
 void Motor::setSpeed(int newSpeedPercent) {
     if (!enabled) {
         speedPercent = 0;
@@ -28,11 +28,11 @@ void Motor::setSpeed(int newSpeedPercent) {
     }
 
     if (speedPercent == 0) {
-        direction = MotorDirection::STOP; // Zero speed means stop
+        direction = MotorDirection::STOP;
     }
 }
 
-// Set the motor direction
+// Sets motor rotation direction
 void Motor::setDirection(MotorDirection newDirection) {
     if (!enabled) {
         direction = MotorDirection::STOP;
@@ -43,43 +43,44 @@ void Motor::setDirection(MotorDirection newDirection) {
     direction = newDirection;
 
     if (direction == MotorDirection::STOP) {
-        speedPercent = 0; // If direction is STOP, speed should be zero
+        speedPercent = 0;
     }
 }
 
-// Stop the motor
+// Stops the motor
 void Motor::stop() {
     speedPercent = 0;
     direction = MotorDirection::STOP;
 }
 
-// Get the current speed
+// Returns current speed percentage
 int Motor::getSpeed() const {
     return speedPercent;
 }
 
-// Get the current direction
+// Returns current rotation direction
 MotorDirection Motor::getDirection() const {
     return direction;
 }
 
-// Enable / Disable the motor
+// Enables the motor
 void Motor::enable() {
     enabled = true;
 }
 
+// Disables the motor
 void Motor::disable() {
     enabled = false;
     speedPercent = 0;
     direction = MotorDirection::STOP;
 }
 
-// Checks if the motor is enabled
+// Returns whether the motor is enabled
 bool Motor::isEnabled() const {
     return enabled;
 }
 
-// Gets the motor name
+// Returns the motor's name
 std::string Motor::getName() const {
     return name;
 }

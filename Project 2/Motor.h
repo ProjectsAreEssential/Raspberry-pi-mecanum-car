@@ -3,7 +3,7 @@
 
 #include <string>
 
-// Direction state for single DC motor driven by an L298N driver
+// Direction state for a single DC motor driven by an L298N driver
 enum class MotorDirection {
     STOP,
     FORWARD,
@@ -12,51 +12,48 @@ enum class MotorDirection {
 
 /*
  * Motor
- * 
+ * -----
  * Represents a single DC motor driven by an L298N driver.
- * In this simplified model we track:
- *  - a human-readable name (e.g., "front-left")
- *  - current speed as a percentage in the range [-100, 100]
- *  - motor direction (STOP, FORWARD, BACKWARD)
- *  - whether the motor is enabled
+ * Tracks the motor's name, speed percentage [-100, 100], rotation
+ * direction, and enabled state.
  */
 class Motor {
 private:
-    std::string name;
-    int speedPercent; // From -100 to +100
+    std::string name;         // Human-readable wheel/motor label
+    int speedPercent;         // Speed percentage in [-100, 100]
     MotorDirection direction; // Current rotation direction
-    bool enabled; 
+    bool enabled;             // Whether the motor is enabled
 
 public:
     // Default constructor
     Motor();
 
-    // Paramterized constructor
-    Motor(const std::string& motorName);
+    // Parameterized constructor
+    explicit Motor(const std::string& motorName);
 
-    // Set the motor speed
+    // Sets motor speed clamped to [-100, 100]
     void setSpeed(int newSpeedPercent);
 
-    // Set the motor direction
+    // Sets motor rotation direction
     void setDirection(MotorDirection newDirection);
 
-    // Stop the motor
+    // Stops the motor
     void stop();
 
-    // Get the current speed
+    // Returns current speed percentage
     int getSpeed() const;
 
-    // Get the current direction
+    // Returns current rotation direction
     MotorDirection getDirection() const;
 
-    // Enable / Disable the motor
+    // Enables or disables the motor
     void enable();
     void disable();
 
-    // Checks if the motor is enabled
+    // Returns whether the motor is enabled
     bool isEnabled() const;
 
-    // Gets the motor name
+    // Returns the motor's name
     std::string getName() const;
 };
 
