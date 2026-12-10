@@ -19,14 +19,47 @@ Car::Car() {
     movingBackward = false;
 }
 
+bool Car::executeMovement(char movement, int speed) {
+    switch (movement) {
+        case 'w': {
+            moveForward(speed);
+            break;
+        }
+        case 'a': {
+            turnLeft(speed);
+            break;
+        }
+        case 's': {
+            moveBackward(speed);
+            break;
+        }
+        case 'd': {
+            turnRight(speed);
+            break;
+        }
+        case 'q': {
+            strafeLeft(speed);
+            break;
+        }
+        case 'e': {
+            strafeRight(speed);
+            break;
+        }
+        case 'f': {
+            stop();
+            break;
+        }
+        default:
+            return false;
+    }
+    return true;
+}
+
 // Move forward
 void Car::moveForward(int speed) {
     movingBackward = false;
 
-    frontLeft.enable();
-    frontRight.enable();
-    rearLeft.enable();
-    rearRight.enable();
+    enableMovement();
 
     frontLeft.setDirection(MotorDirection::FORWARD);
     frontRight.setDirection(MotorDirection::FORWARD);
@@ -40,18 +73,14 @@ void Car::moveForward(int speed) {
 
     double radians = heading * DEG_TO_RAD;
     double step = frontLeft.getSpeed() * DISTANCE_SCALE;
-    posX += step * std::cos(radians);
-    posY += step * std::sin(radians);
+    updatePosture(step * std::cos(radians), step * std::sin(radians), 0.0);
 }
 
 // Move backward
 void Car::moveBackward(int speed) {
     movingBackward = true;
 
-    frontLeft.enable();
-    frontRight.enable();
-    rearLeft.enable();
-    rearRight.enable();
+    enableMovement();
 
     frontLeft.setDirection(MotorDirection::BACKWARD);
     frontRight.setDirection(MotorDirection::BACKWARD);
@@ -65,16 +94,12 @@ void Car::moveBackward(int speed) {
 
     double radians = heading * DEG_TO_RAD;
     double step = frontLeft.getSpeed() * DISTANCE_SCALE;
-    posX -= step * std::cos(radians);
-    posY -= step * std::sin(radians);
+    updatePosture(-step * std::cos(radians), -step * std::sin(radians), 0.0);
 }
 
 // Turn left smoothly while moving forward or backward
 void Car::turnLeft(int speed) {
-    frontLeft.enable();
-    frontRight.enable();
-    rearLeft.enable();
-    rearRight.enable();
+    enableMovement();
 
     MotorDirection dir = movingBackward ? MotorDirection::BACKWARD : MotorDirection::FORWARD;
     frontLeft.setDirection(dir);
@@ -91,30 +116,18 @@ void Car::turnLeft(int speed) {
     double avgSpeed = (innerSpeed + speed) / 2.0;
     double step = avgSpeed * DISTANCE_SCALE;
     double radians = heading * DEG_TO_RAD;
+    double dheading = (speed - innerSpeed) * HEADING_SCALE;
 
     if (movingBackward) {
-        posX -= step * std::cos(radians);
-        posY -= step * std::sin(radians);
-        heading -= (speed - innerSpeed) * HEADING_SCALE;
-        while (heading < 0.0) {
-            heading += FULL_CIRCLE_DEGREES;
-        }
+        updatePosture(-step * std::cos(radians), -step * std::sin(radians), -dheading);
     } else {
-        posX += step * std::cos(radians);
-        posY += step * std::sin(radians);
-        heading += (speed - innerSpeed) * HEADING_SCALE;
-        while (heading >= FULL_CIRCLE_DEGREES) {
-            heading -= FULL_CIRCLE_DEGREES;
-        }
+        updatePosture(step * std::cos(radians), step * std::sin(radians), dheading);
     }
 }
 
 // Turn right smoothly while moving forward or backward
 void Car::turnRight(int speed) {
-    frontLeft.enable();
-    frontRight.enable();
-    rearLeft.enable();
-    rearRight.enable();
+    enableMovement();
 
     MotorDirection dir = movingBackward ? MotorDirection::BACKWARD : MotorDirection::FORWARD;
     frontLeft.setDirection(dir);
@@ -131,21 +144,12 @@ void Car::turnRight(int speed) {
     double avgSpeed = (innerSpeed + speed) / 2.0;
     double step = avgSpeed * DISTANCE_SCALE;
     double radians = heading * DEG_TO_RAD;
+    double dheading = (speed - innerSpeed) * HEADING_SCALE;
 
     if (movingBackward) {
-        posX -= step * std::cos(radians);
-        posY -= step * std::sin(radians);
-        heading += (speed - innerSpeed) * HEADING_SCALE;
-        while (heading >= FULL_CIRCLE_DEGREES) {
-            heading -= FULL_CIRCLE_DEGREES;
-        }
+        updatePosture(-step * std::cos(radians), -step * std::sin(radians), dheading);
     } else {
-        posX += step * std::cos(radians);
-        posY += step * std::sin(radians);
-        heading -= (speed - innerSpeed) * HEADING_SCALE;
-        while (heading < 0.0) {
-            heading += FULL_CIRCLE_DEGREES;
-        }
+        updatePosture(step * std::cos(radians), step * std::sin(radians), -dheading);
     }
 }
 
@@ -153,10 +157,7 @@ void Car::turnRight(int speed) {
 void Car::strafeLeft(int speed) {
     movingBackward = false;
 
-    frontLeft.enable();
-    frontRight.enable();
-    rearLeft.enable();
-    rearRight.enable();
+    enableMovement();
 
     frontLeft.setDirection(MotorDirection::BACKWARD);
     frontRight.setDirection(MotorDirection::FORWARD);
@@ -170,18 +171,14 @@ void Car::strafeLeft(int speed) {
 
     double radians = heading * DEG_TO_RAD;
     double step = frontLeft.getSpeed() * DISTANCE_SCALE;
-    posX -= step * std::sin(radians);
-    posY += step * std::cos(radians);
+    updatePosture(-step * std::sin(radians), step * std::cos(radians), 0.0);
 }
 
 // Strafe right
 void Car::strafeRight(int speed) {
     movingBackward = false;
 
-    frontLeft.enable();
-    frontRight.enable();
-    rearLeft.enable();
-    rearRight.enable();
+    enableMovement();
 
     frontLeft.setDirection(MotorDirection::FORWARD);
     frontRight.setDirection(MotorDirection::BACKWARD);
@@ -195,18 +192,14 @@ void Car::strafeRight(int speed) {
 
     double radians = heading * DEG_TO_RAD;
     double step = frontLeft.getSpeed() * DISTANCE_SCALE;
-    posX += step * std::sin(radians);
-    posY -= step * std::cos(radians);
+    updatePosture(step * std::sin(radians), -step * std::cos(radians), 0.0);
 }
 
 // Rotate in place clockwise
 void Car::rotateClockwise(int speed) {
     movingBackward = false;
 
-    frontLeft.enable();
-    frontRight.enable();
-    rearLeft.enable();
-    rearRight.enable();
+    enableMovement();
 
     frontLeft.setDirection(MotorDirection::FORWARD);
     frontRight.setDirection(MotorDirection::BACKWARD);
@@ -218,20 +211,14 @@ void Car::rotateClockwise(int speed) {
     rearLeft.setSpeed(speed);
     rearRight.setSpeed(speed);
 
-    heading -= frontLeft.getSpeed() * HEADING_SCALE;
-    while (heading < 0.0) {
-        heading += FULL_CIRCLE_DEGREES;
-    }
+    updatePosture(0.0, 0.0, -(frontLeft.getSpeed() * HEADING_SCALE));
 }
 
 // Rotate in place counter-clockwise
 void Car::rotateCounterClockwise(int speed) {
     movingBackward = false;
 
-    frontLeft.enable();
-    frontRight.enable();
-    rearLeft.enable();
-    rearRight.enable();
+    enableMovement();
 
     frontLeft.setDirection(MotorDirection::BACKWARD);
     frontRight.setDirection(MotorDirection::FORWARD);
@@ -243,20 +230,13 @@ void Car::rotateCounterClockwise(int speed) {
     rearLeft.setSpeed(speed);
     rearRight.setSpeed(speed);
 
-    heading += frontLeft.getSpeed() * HEADING_SCALE;
-    while (heading >= FULL_CIRCLE_DEGREES) {
-        heading -= FULL_CIRCLE_DEGREES;
-    }
+    updatePosture(0.0, 0.0, frontLeft.getSpeed() * HEADING_SCALE);
 }
 
 // Stop all four wheel motors
 void Car::stop() {
     movingBackward = false;
-
-    frontLeft.stop();
-    frontRight.stop();
-    rearLeft.stop();
-    rearRight.stop();
+    disableMovement();
 }
 
 // Start the camera
@@ -267,6 +247,15 @@ void Car::startCamera() {
 // Stop the camera
 void Car::stopCamera() {
     camera.stopStreaming();
+}
+
+// Toggle the camera streaming state
+void Car::toggleCamera() {
+    if (camera.isStreaming()) {
+        camera.stopStreaming();
+    } else {
+        camera.startStreaming();
+    }
 }
 
 // Capture a frame at the car's current position
@@ -287,6 +276,34 @@ double Car::getY() const {
 // Get heading
 double Car::getHeading() const {
     return heading;
+}
+
+void Car::enableMovement() {
+    frontLeft.enable();
+    frontRight.enable();
+    rearLeft.enable();
+    rearRight.enable();
+}
+
+void Car::disableMovement() {
+    frontLeft.stop();
+    frontRight.stop();
+    rearLeft.stop();
+    rearRight.stop();
+}
+
+// Apply relative pose deltas and normalize heading into [0, 360)
+void Car::updatePosture(double dx, double dy, double dheading) {
+    posX += dx;
+    posY += dy;
+    heading += dheading;
+
+    while (heading >= FULL_CIRCLE_DEGREES) {
+        heading -= FULL_CIRCLE_DEGREES;
+    }
+    while (heading < 0.0) {
+        heading += FULL_CIRCLE_DEGREES;
+    }
 }
 
 // Camera module (Read only)

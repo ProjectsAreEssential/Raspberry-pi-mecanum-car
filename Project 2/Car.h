@@ -30,6 +30,8 @@ public:
     // Default constructor
     Car();
 
+    bool executeMovement(char movement, int speed);
+    
     // Move forward
     void moveForward(int speed);
 
@@ -63,6 +65,9 @@ public:
     // Stop the camera
     void stopCamera();
 
+    // Toggle the camera streaming state
+    void toggleCamera();
+
     // Capture a frame at the car's current position
     void captureCameraFrame();
 
@@ -74,6 +79,15 @@ public:
 
     // Get heading
     double getHeading() const;
+
+    // Enable all wheel motors for movement
+    void enableMovement();
+
+    // Stop and disable all wheel motors
+    void disableMovement();
+
+    // Update the car's position and heading based on movement deltas
+    void updatePosture(double dx, double dy, double dheading);
 
     // Camera module (Read only)
     const Camera& getCamera() const;
