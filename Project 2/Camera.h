@@ -1,3 +1,4 @@
+#include <string>
 #ifndef CAMERA_H
 #define CAMERA_H
 
@@ -25,7 +26,7 @@ public:
     void stopStreaming();
 
     // Capture a frame at coordinates (x, y)
-    void captureFrame(double x, double y);
+    std::string captureFrame(double x, double y);
 
     // Check if the camera is currently streaming
     bool isStreaming() const;

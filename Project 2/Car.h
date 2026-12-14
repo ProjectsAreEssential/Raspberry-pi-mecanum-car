@@ -6,12 +6,11 @@
 
 /*
 - Car
-- ---
-- Represents a simulated four-wheel mecanum car combining drive motors
+- ####
+- Abstracts the four-wheel mecanum car, combining drive motors
 - and a camera module for terminal-based movement and inspection testing.
-- In this simplified model we track:
+- The class tracks:
 -  - individual mecanum wheel motor states (front-left, front-right, rear-left, rear-right)
--  - simulated position (x, y) and heading angle
 -  - attached camera module state
  */
 class Car {
@@ -21,15 +20,12 @@ private:
     Motor rearLeft;      // Rear-left mecanum wheel motor
     Motor rearRight;     // Rear-right mecanum wheel motor
     Camera camera;       // Camera module
-    double posX;         // X position
-    double posY;         // Y position
-    double heading;      // Heading angle in degrees
-    bool movingBackward; // True if the car is moving backward
 
 public:
     // Default constructor
     Car();
 
+    // Determines Cars actions based on movement state and speed.
     bool executeMovement(char movement, int speed);
     
     // Move forward
@@ -50,12 +46,6 @@ public:
     // Strafe right
     void strafeRight(int speed);
 
-    // Rotate in place clockwise
-    void rotateClockwise(int speed);
-
-    // Rotate in place counter-clockwise
-    void rotateCounterClockwise(int speed);
-
     // Stop all four wheel motors
     void stop();
 
@@ -71,14 +61,8 @@ public:
     // Capture a frame at the car's current position
     void captureCameraFrame();
 
-    // Get x coordinate
-    double getX() const;
-
-    // Get y coordinate
-    double getY() const;
-
-    // Get heading
-    double getHeading() const;
+    // Captures Camera Frame based on simulated position.
+    std::string captureCameraFrame(double x, double y);
 
     // Enable all wheel motors for movement
     void enableMovement();
@@ -86,11 +70,8 @@ public:
     // Stop and disable all wheel motors
     void disableMovement();
 
-    // Update the car's position and heading based on movement deltas
-    void updatePosture(double dx, double dy, double dheading);
-
     // Camera module (Read only)
     const Camera& getCamera() const;
 };
 
-#endif // CAR_H
+#endif

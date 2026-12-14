@@ -1,5 +1,6 @@
 #include "Camera.h"
 #include <iostream>
+#include <string>
 
 // Default constructor
 Camera::Camera() {
@@ -10,20 +11,20 @@ Camera::Camera() {
 // Start streaming
 void Camera::startStreaming() {
     streaming = true;
-    std::cout << "[Camera] Streaming started.\n";
 }
 
 // Stop streaming
 void Camera::stopStreaming() {
     streaming = false;
-    std::cout << "[Camera] Streaming stopped.\n";
 }
 
 // Capture a frame at coordinates (x, y)
-void Camera::captureFrame(double x, double y) {
+std::string Camera::captureFrame(double x, double y) {
     frameCount++;
-    std::cout << "[Camera] Capturing frame " << frameCount
-              << " at (" << x << ", " << y << ")\n";
+    std::string s = std::string("Camera Streaming: ") + (isStreaming() ? "Enabled" : "Disabled")
+              + "; Capturing frame " + std::to_string(frameCount)
+              + " at (" + std::to_string(x) + ", " + std::to_string(y) + ")";
+    return s;
 }
 
 // Check if the camera is currently streaming
